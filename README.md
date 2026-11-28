@@ -14,7 +14,7 @@ Not(in=nandOut , out=out);
 #Or gate CHIP Or { IN a, b; OUT out;
 
 PARTS:
-Nand(a=a , b=b , out=c );
+Nand(a=a , b=a , out=c );
 Nand(a=b , b=b , out=j );
 Nand(a=c , b=j , out=out );
 }
