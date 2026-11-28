@@ -1,0 +1,13 @@
+// Memory map: 0-16383 RAM, 16384-24575 Screen, 24576 Keyboard.
+CHIP Memory {
+    IN in[16], load, address[15];
+    OUT out[16];
+    PARTS:
+    // address[14]=0 -> RAM; address[13]=0 -> Screen; else Keyboard
+    DMux4Way(in=load, sel=address[13..14], a=lram1, b=lram2, c=lscreen, d=lkbd);
+    Or(a=lram1, b=lram2, out=lram);
+    RAM16K(in=in, load=lram, address=address[0..13], out=ram);
+    Screen(in=in, load=lscreen, address=address[0..12], out=scr);
+    Keyboard(out=kbd);
+    Mux4Way16(a=ram, b=ram, c=scr, d=kbd, sel=address[13..14], out=out);
+}

@@ -1,0 +1,9 @@
+CHIP Xor {
+    IN a, b;
+    OUT out;
+    PARTS:
+    Nand(a=a, b=b, out=n);
+    Nand(a=a, b=n, out=x);
+    Nand(a=n, b=b, out=y);
+    Nand(a=x, b=y, out=out);
+}

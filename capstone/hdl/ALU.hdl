@@ -1,0 +1,20 @@
+CHIP ALU {
+    IN x[16], y[16], zx, nx, zy, ny, f, no;
+    OUT out[16], zr, ng;
+    PARTS:
+    Mux16(a=x, b=false, sel=zx, out=x1);
+    Not16(in=x1, out=notx1);
+    Mux16(a=x1, b=notx1, sel=nx, out=x2);
+    Mux16(a=y, b=false, sel=zy, out=y1);
+    Not16(in=y1, out=noty1);
+    Mux16(a=y1, b=noty1, sel=ny, out=y2);
+    And16(a=x2, b=y2, out=xandy);
+    Add16(a=x2, b=y2, out=xplusy);
+    Mux16(a=xandy, b=xplusy, sel=f, out=o1);
+    Not16(in=o1, out=noto1);
+    Mux16(a=o1, b=noto1, sel=no, out=out, out[15]=ng, out[0..7]=lo, out[8..15]=hi);
+    Or8Way(in=lo, out=orlo);
+    Or8Way(in=hi, out=orhi);
+    Or(a=orlo, b=orhi, out=nz);
+    Not(in=nz, out=zr);
+}

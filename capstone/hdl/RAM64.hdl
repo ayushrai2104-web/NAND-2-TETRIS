@@ -1,0 +1,15 @@
+CHIP RAM64 {
+    IN in[16], load, address[6];
+    OUT out[16];
+    PARTS:
+    DMux8Way(in=load, sel=address[3..5], a=la, b=lb, c=lc, d=ld, e=le, f=lf, g=lg, h=lh);
+    RAM8(in=in, load=la, address=address[0..2], out=ra);
+    RAM8(in=in, load=lb, address=address[0..2], out=rb);
+    RAM8(in=in, load=lc, address=address[0..2], out=rc);
+    RAM8(in=in, load=ld, address=address[0..2], out=rd);
+    RAM8(in=in, load=le, address=address[0..2], out=re);
+    RAM8(in=in, load=lf, address=address[0..2], out=rf);
+    RAM8(in=in, load=lg, address=address[0..2], out=rg);
+    RAM8(in=in, load=lh, address=address[0..2], out=rh);
+    Mux8Way16(a=ra, b=rb, c=rc, d=rd, e=re, f=rf, g=rg, h=rh, sel=address[3..5], out=out);
+}

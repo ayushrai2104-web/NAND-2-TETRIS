@@ -1,0 +1,11 @@
+CHIP RAM16K {
+    IN in[16], load, address[14];
+    OUT out[16];
+    PARTS:
+    DMux4Way(in=load, sel=address[12..13], a=la, b=lb, c=lc, d=ld);
+    RAM4K(in=in, load=la, address=address[0..11], out=ra);
+    RAM4K(in=in, load=lb, address=address[0..11], out=rb);
+    RAM4K(in=in, load=lc, address=address[0..11], out=rc);
+    RAM4K(in=in, load=ld, address=address[0..11], out=rd);
+    Mux4Way16(a=ra, b=rb, c=rc, d=rd, sel=address[12..13], out=out);
+}
